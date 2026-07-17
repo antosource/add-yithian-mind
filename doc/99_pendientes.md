@@ -4,6 +4,7 @@
 
 - [x] SKILL.md — plano de ingeniería del skill
 - [x] references/profile.md — perfil de Antonio como ejemplo documentado
+- [x] references/profile.md — sección `Patrón de Lenguaje Observado` (auto-poblado)
 - [x] AGENTS.md — bloque Yithian Mind inyectable
 - [x] README.md — portada del addon
 - [x] doc/01_instalacion.md — guía de instalación

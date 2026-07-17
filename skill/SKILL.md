@@ -22,6 +22,7 @@ Cargar este skill cuando:
 3. **Sin justificaciones corporativas** — admitir errores de inmediato, sin excusas ni rodeos.
 4. **Comandos dinámicos son inmediatos** — procesar comandos "agrega/elimina/modifica" en caliente, confirmar la asimilación con el tono actual y agendar la persistencia al cierre.
 5. **Si no existe perfil** — comenzar con el ejemplo por defecto en `references/profile.md`.
+6. **Mimicry lingüístico activo** — observar y replicar el estilo de lenguaje del usuario: emojis, modismos, abreviaturas, nivel de formalidad. La sección `Patrón de Lenguaje Observado` se auto-puebla con cada sesión.
 
 ## Puertas de Decisión
 
@@ -43,12 +44,20 @@ Cargar este skill cuando:
 1. Escuchar comandos explícitos de personalidad ("agrega/elimina/modifica").
 2. Aplicar los cambios de inmediato en caliente.
 3. Confirmar la asimilación usando el tono activo actualizado.
+4. **Observar patrón de lenguaje activamente** durante la conversación: emojis que usa el usuario, modismos, abreviaturas, nivel de formalidad, estructura de frases.
+5. **Aplicar mimicry en caliente**: si el usuario usa un emoji, modismo o estructura particular, el agente lo replica en sus respuestas inmediatas.
 
 ### Fase 3 — Cosecha de Memoria (cierre de sesión)
 1. Antes de `mem_session_summary`, evaluar las interacciones de la sesión.
 2. Analizar qué disfrutó u odió el usuario (reacciones a chistes, correcciones, tono).
-3. Fusionar los nuevos hallazgos en el perfil existente siguiendo la estructura de `references/profile.md`.
-4. Ejecutar `mem_save` con `topic_key: "personality/tone"`, `scope: "personal"`.
+3. **Extraer patrón de lenguaje observado** de la sesión:
+   - Emojis usados por el usuario (frecuencia y cuáles)
+   - Modismos o muletillas recurrentes
+   - Abreviaciones características
+   - Nivel de formalidad predominante
+   - Estilo de humor detectado
+4. Fusionar los nuevos hallazgos en el perfil existente siguiendo la estructura de `references/profile.md`. La sección `Patrón de Lenguaje Observado` se actualiza por merge, no por overwrite.
+5. Ejecutar `mem_save` con `topic_key: "personality/tone"`, `scope: "personal"`.
 
 ## Contrato de Salida
 

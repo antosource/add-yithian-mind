@@ -49,6 +49,8 @@ El addon opera en tres fases que forman un ciclo continuo a través de las sesio
 
 **Propósito:** Permitir ajustes en tiempo real sin esperar al cierre de sesión.
 
+Además, el agente **observa activamente** el patrón de lenguaje del usuario durante la interacción: emojis, modismos, abreviaturas y nivel de formalidad. Aplica mimicry en caliente replicando esos patrones en sus respuestas inmediatas.
+
 ## Fase 3 — Cosecha de Memoria
 
 **Disparador:** Cierre de sesión (`mem_session_summary`).
@@ -56,9 +58,10 @@ El addon opera en tres fases que forman un ciclo continuo a través de las sesio
 **Flujo:**
 1. El agente evalúa las interacciones de la sesión
 2. Identifica patrones: qué disfrutó el usuario, qué detestó, qué se repitió
-3. Fusiona los nuevos hallazgos con el perfil existente (merge, no overwrite)
-4. Patrones repetidos → aumentan su prioridad (ej: "NUNCA" en mayúsculas)
-5. Ejecuta `mem_save` con `topic_key: "personality/tone"` y el perfil consolidado
+3. **Extrae patrón de lenguaje observado:** emojis frecuentes, modismos, abreviaturas, nivel de formalidad, estilo de humor
+4. Fusiona los nuevos hallazgos con el perfil existente (merge, no overwrite). La sección `Patrón de Lenguaje Observado` se actualiza por merge
+5. Patrones repetidos → aumentan su prioridad (ej: "NUNCA" en mayúsculas)
+6. Ejecuta `mem_save` con `topic_key: "personality/tone"` y el perfil consolidado
 
 **Propósito:** Evolucionar el perfil incrementalmente sin perder el historial.
 
