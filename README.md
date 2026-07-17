@@ -19,8 +19,10 @@ Your AI agent dynamically adjusts its tone, behavior, and responses based on you
 git clone git@github.com:antosource/add-yithian-mind.git
 cd add-yithian-mind
 
-# 2. Link the skill so opencode can find it
-ln -sf $(pwd)/skill ~/.config/opencode/skills/add-yithian-mind
+# 2. Copy the skill so opencode can find it
+cp -r $(pwd)/skill ~/.config/opencode/skills/add-yithian-mind
+
+# (Re-run this after pulling updates — the scanner doesn't follow symlinks)
 
 # 3. Inject the Yithian Mind block into AGENTS.md
 # (See doc/01_instalacion.md for the exact instructions)

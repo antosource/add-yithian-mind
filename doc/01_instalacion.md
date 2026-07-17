@@ -14,11 +14,13 @@ git clone git@github.com:antosource/add-yithian-mind.git
 cd add-yithian-mind
 ```
 
-### 2. Vincular el skill
+### 2. Copiar el skill
 
 ```bash
-ln -sf $(pwd)/skill ~/.config/opencode/skills/add-yithian-mind
+cp -r $(pwd)/skill ~/.config/opencode/skills/add-yithian-mind
 ```
+
+> **Nota:** se usa `cp -r` en vez de symlink porque el scanner del skill-registry no sigue enlaces simbólicos. Si actualizás el repo, repetí este paso.
 
 Esto hace que opencode reconozca el skill en `~/.config/opencode/skills/add-yithian-mind/SKILL.md`.
 
