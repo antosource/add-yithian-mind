@@ -2,7 +2,7 @@
 
 El addon opera en tres fases que forman un ciclo continuo a través de las sesiones.
 
-## Diagrama de Ciclo
+## Diagrama del Ciclo
 
 ```
 ┌─────────────────────────────────────────────────────────────┐

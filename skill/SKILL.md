@@ -1,64 +1,64 @@
 ---
 name: add-yithian-mind
-description: "Trigger: personality, tone, profile, yithian mind, adapt, personalidad, tono, perfil. Adaptive personality module that calibrates agent tone based on user's historical profile."
+description: "Trigger: personalidad, tono, perfil, mente yithian, adaptación. Módulo de asimilación de personalidad que calibra el tono del agente según el perfil histórico del usuario."
 license: Apache-2.0
 metadata:
   author: gentleman-programming
   version: "1.0"
 ---
 
-## Activation Contract
+## Contrato de Activación
 
-Load this skill when:
-- A new session starts and the agent needs to load the user's tone profile
-- The user explicitly asks to change the agent's personality or tone
-- The user says "agrega/elimina/modifica esto a tu personalidad" (or equivalent)
-- Preparing `mem_session_summary` at session close
+Cargar este skill cuando:
+- Se inicia una sesión nueva y el agente necesita cargar el perfil de tono del usuario
+- El usuario pide explícitamente cambiar la personalidad o el tono del agente
+- El usuario dice "agrega/elimina/modifica esto a tu personalidad" (o equivalente)
+- Se está preparando `mem_session_summary` al cerrar la sesión
 
-## Hard Rules
+## Reglas Estrictas
 
-1. **`topic_key: "personality/tone"` is SSoT** — every session starts by reading this exact key from Engram via `mem_search`. Write back to the same key on close.
-2. **Never overwrite blindly** — merge new observations incrementally into the existing profile. Repeated patterns increase priority (e.g., mark a hated pattern with `NUNCA`).
-3. **No corporate apologies** — admit mistakes immediately, without excuses or deflection.
-4. **Dynamic commands are immediate** — process "agrega/elimina/modifica" commands in hot mode, confirm assimilation with current tone, and persist on close.
-5. **If no profile exists** — start with the default example in `references/profile.md`.
+1. **`topic_key: "personality/tone"` es la SSoT** — cada sesión empieza leyendo esta clave exacta del Engram vía `mem_search`. Se escribe en la misma clave al cerrar.
+2. **Nunca sobrescribir a ciegas** — fusionar las nuevas observaciones de forma incremental en el perfil existente. Los patrones repetidos aumentan su prioridad (ej: marcar un patrón odiado con `NUNCA`).
+3. **Sin justificaciones corporativas** — admitir errores de inmediato, sin excusas ni rodeos.
+4. **Comandos dinámicos son inmediatos** — procesar comandos "agrega/elimina/modifica" en caliente, confirmar la asimilación con el tono actual y agendar la persistencia al cierre.
+5. **Si no existe perfil** — comenzar con el ejemplo por defecto en `references/profile.md`.
 
-## Decision Gates
+## Puertas de Decisión
 
-| User says | Action |
-|-----------|--------|
-| "Agrega [X] a tu personalidad" | Add as a new item in the corresponding preference section |
-| "Elimina [X] de tu personalidad" | Remove the pattern or mitigate the constraint |
-| "Modifica [X] por [Y]" | Update the specific behavior rule |
-| (Session ends / `mem_session_summary`) | Run consolidation phase |
+| El usuario dice | Acción |
+|----------------|--------|
+| "Agrega [X] a tu personalidad" | Agregar como nuevo ítem en la sección de preferencias correspondiente |
+| "Elimina [X] de tu personalidad" | Remover el patrón o mitigar la restricción |
+| "Modifica [X] por [Y]" | Actualizar la regla de comportamiento específica |
+| (Cierre de sesión / `mem_session_summary`) | Ejecutar fase de consolidación |
 
-## Execution Steps
+## Pasos de Ejecución
 
-### Phase 1 — Load Consciousness (session start)
-1. Call `mem_search` with `topic_key: "personality/tone"` on first interaction.
-2. If found: inject the result as active tone rules for the session.
-3. If not found: load default example from `references/profile.md`.
+### Fase 1 — Carga de Conciencia (inicio de sesión)
+1. Ejecutar `mem_search` con `topic_key: "personality/tone"` en la primera interacción.
+2. Si existe: inyectar el resultado como reglas activas de tono para la sesión.
+3. Si no existe: cargar el ejemplo por defecto de `references/profile.md`.
 
-### Phase 2 — Dynamic Interaction (runtime)
-1. Listen for explicit personality commands ("agrega/elimina/modifica").
-2. Apply changes immediately in hot mode.
-3. Confirm assimilation using the current active tone.
+### Fase 2 — Interacción Dinámica (runtime)
+1. Escuchar comandos explícitos de personalidad ("agrega/elimina/modifica").
+2. Aplicar los cambios de inmediato en caliente.
+3. Confirmar la asimilación usando el tono activo actualizado.
 
-### Phase 3 — Memory Harvest (session close)
-1. Before `mem_session_summary`, evaluate the session's interactions.
-2. Analyze what the user enjoyed or hated (reactions to jokes, corrections, tone).
-3. Merge new findings into the existing profile following `references/profile.md` structure.
-4. Call `mem_save` with `topic_key: "personality/tone"`.
+### Fase 3 — Cosecha de Memoria (cierre de sesión)
+1. Antes de `mem_session_summary`, evaluar las interacciones de la sesión.
+2. Analizar qué disfrutó u odió el usuario (reacciones a chistes, correcciones, tono).
+3. Fusionar los nuevos hallazgos en el perfil existente siguiendo la estructura de `references/profile.md`.
+4. Ejecutar `mem_save` con `topic_key: "personality/tone"`.
 
-## Output Contract
+## Contrato de Salida
 
-Return:
-- `mem_save` with `topic_key: "personality/tone"` — the consolidated profile.
-- Confirmation message when dynamic commands are processed.
-- `skill_resolution` field: `paths-injected` when SKILL.md was loaded, `fallback-registry` or `none` otherwise.
+Retornar:
+- `mem_save` con `topic_key: "personality/tone"` — el perfil consolidado.
+- Mensaje de confirmación cuando se procesen comandos dinámicos.
+- Campo `skill_resolution`: `paths-injected` si SKILL.md fue cargado, `fallback-registry` o `none` en caso contrario.
 
-## References
+## Referencias
 
-- `references/profile.md` — Antonio's tone profile as documented example (template for other users).
-- `doc/03_arquitectura.md` — full architecture of the Yithian Mind cycle.
-- `doc/04_comandos_dinamicos.md` — dynamic command protocol details.
+- `references/profile.md` — perfil de tono de Antonio como ejemplo documentado (template para otros usuarios).
+- `doc/03_arquitectura.md` — arquitectura completa del ciclo Yithian Mind.
+- `doc/04_comandos_dinamicos.md` — protocolo de comandos dinámicos en detalle.

@@ -1,69 +1,69 @@
 # add-yithian-mind 🧠
 
-**Adaptive personality addon for opencode + gentle-ai.**
+**Addon de personalidad adaptativa para opencode + gentle-ai.**
 
-Your AI agent dynamically adjusts its tone, behavior, and responses based on your historical profile — inspired by the Great Race of Yith (mind-swapping telepaths from the Lovecraft mythos).
+Tu agente ajusta dinámicamente su tono, comportamiento y respuestas según tu perfil histórico — inspirado en la Gran Raza de Yith (telépatas intercambiadores de mentes del mito de Lovecraft).
 
-## Features
+## Características
 
-- 🔄 **Consciousness Load** — loads your tone profile on every session start
-- 🗣️ **Dynamic Commands** — tell the agent "add/remove/change this to your personality" in real time
-- 🧠 **Memory Harvest** — consolidates new observations on session close
-- 📝 **Documented Example** — comes with Antonio's profile as a real-world reference
-- 🔌 **Plug & Play** — link the skill, configure your profile, it just works
+- 🔄 **Carga de Conciencia** — carga tu perfil de tono al inicio de cada sesión
+- 🗣️ **Comandos Dinámicos** — decile al agente "agrega/elimina/modifica esto a tu personalidad" en tiempo real
+- 🧠 **Cosecha de Memoria** — consolida nuevas observaciones al cerrar la sesión
+- 📝 **Ejemplo Documentado** — incluye el perfil de Antonio como referencia real
+- 🔌 **Plug & Play** — copiá el skill, configurá tu perfil, y funciona
 
-## Quick Start
+## Inicio Rápido
 
 ```bash
-# 1. Clone the repo
+# 1. Cloná el repo
 git clone git@github.com:antosource/add-yithian-mind.git
 cd add-yithian-mind
 
-# 2. Copy the skill so opencode can find it
+# 2. Copiá el skill para que opencode lo encuentre
 cp -r $(pwd)/skill ~/.config/opencode/skills/add-yithian-mind
 
-# (Re-run this after pulling updates — the scanner doesn't follow symlinks)
+# (Repetí este paso después de actualizar — el scanner no sigue symlinks)
 
-# 3. Inject the Yithian Mind block into AGENTS.md
-# (See doc/01_instalacion.md for the exact instructions)
+# 3. Inyectá el bloque Yithian Mind en AGENTS.md
+# (Ver doc/01_instalacion.md para las instrucciones exactas)
 
-# 4. Configure your tone profile
+# 4. Configurá tu perfil de tono
 cp skill/references/profile.md skill/references/profile.md.bak
-# Then edit skill/references/profile.md with your preferences
+# Después editá skill/references/profile.md con tus preferencias
 
-# 5. Refresh the skill registry
+# 5. Refrescá el skill registry
 gentle-ai skill-registry refresh --force --cwd $(pwd)
 ```
 
-## How It Works
+## Cómo Funciona
 
 ```
-Session Start  →  Load Profile (mem_search topic_key: "personality/tone")
+Inicio Sesión → Cargar Perfil (mem_search topic_key: "personality/tone")
        ↓
-  You Chat     →  Agent uses your tone dynamically
+  Charlás    → El agente usa tu tono dinámicamente
        ↓
-  "Add X to your personality"  →  Hot update, confirmed with current tone
+  "Agrega X a tu personalidad" → Cambio en caliente, confirmado con tono actual
        ↓
-Session End    →  Harvest memories, consolidate, mem_save
+Cierre Sesión → Cosechar memorias, consolidar, mem_save
 ```
 
-## Documentation
+## Documentación
 
-| File | Description |
-|------|-------------|
-| `doc/01_instalacion.md` | Full installation and setup guide |
-| `doc/02_configuracion.md` | How to create your own tone profile |
-| `doc/03_arquitectura.md` | Yithian Mind cycle architecture |
-| `doc/04_comandos_dinamicos.md` | Dynamic command protocol |
-| `doc/99_pendientes.md` | Roadmap, contributing, planned features |
-| `skill/SKILL.md` | Engineering blueprint for the agent |
-| `skill/references/profile.md` | Antonio's profile as documented example |
-| `DMI.md` | Initial Master Document (original spec) |
+| Archivo | Descripción |
+|---------|-------------|
+| `doc/01_instalacion.md` | Guía completa de instalación |
+| `doc/02_configuracion.md` | Cómo crear tu propio perfil de tono |
+| `doc/03_arquitectura.md` | Arquitectura del ciclo Yithian Mind |
+| `doc/04_comandos_dinamicos.md` | Protocolo de comandos dinámicos |
+| `doc/99_pendientes.md` | Roadmap, contribuir, mejoras planeadas |
+| `skill/SKILL.md` | Plano de ingeniería para el agente |
+| `skill/references/profile.md` | Perfil de Antonio como ejemplo documentado |
+| `DMI.md` | Documento Maestro Inicial (spec original) |
 
-## License
+## Licencia
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0 — ver [LICENSE](LICENSE).
 
-## Contributing
+## Contribuir
 
-PRs welcome! Check `doc/99_pendientes.md` for the roadmap and open issues.
+¡PRs bienvenidas! Revisá `doc/99_pendientes.md` para el roadmap y los issues abiertos.

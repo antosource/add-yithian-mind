@@ -64,7 +64,7 @@ Agente:  "Entendido. Actualizo preferencia: humor sin restricción."
 | Lenguaje | Comandos |
 |----------|----------|
 | Español | agrega / elimina / modifica |
-| English | add / remove / change |
+| Inglés | add / remove / change |
 | (extensible) | — |
 
 El agente detecta el idioma del comando y responde en el mismo idioma del usuario.
@@ -75,4 +75,4 @@ Después de un comando dinámico, el usuario puede verificar el estado actual de
 
 - "¿cómo está tu personalidad ahora?"
 - "muéstrame tu perfil de tono"
-- "what does your personality profile look like?"
+- "cómo se ve tu perfil de personalidad?"
