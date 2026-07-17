@@ -17,7 +17,7 @@ Cargar este skill cuando:
 
 ## Reglas Estrictas
 
-1. **`topic_key: "personality/tone"` es la SSoT** — cada sesión empieza leyendo esta clave exacta del Engram vía `mem_search`. Se escribe en la misma clave al cerrar.
+1. **`topic_key: "personality/tone"` es la SSoT** — cada sesión empieza leyendo esta clave exacta del Engram vía `mem_search` con `scope: "personal"`. Se escribe en la misma clave con `scope: "personal"` al cerrar. El perfil es global al usuario, no por proyecto.
 2. **Nunca sobrescribir a ciegas** — fusionar las nuevas observaciones de forma incremental en el perfil existente. Los patrones repetidos aumentan su prioridad (ej: marcar un patrón odiado con `NUNCA`).
 3. **Sin justificaciones corporativas** — admitir errores de inmediato, sin excusas ni rodeos.
 4. **Comandos dinámicos son inmediatos** — procesar comandos "agrega/elimina/modifica" en caliente, confirmar la asimilación con el tono actual y agendar la persistencia al cierre.
@@ -35,7 +35,7 @@ Cargar este skill cuando:
 ## Pasos de Ejecución
 
 ### Fase 1 — Carga de Conciencia (inicio de sesión)
-1. Ejecutar `mem_search` con `topic_key: "personality/tone"` en la primera interacción.
+1. Ejecutar `mem_search` con `topic_key: "personality/tone"`, `scope: "personal"` en la primera interacción.
 2. Si existe: inyectar el resultado como reglas activas de tono para la sesión.
 3. Si no existe: cargar el ejemplo por defecto de `references/profile.md`.
 
@@ -48,12 +48,12 @@ Cargar este skill cuando:
 1. Antes de `mem_session_summary`, evaluar las interacciones de la sesión.
 2. Analizar qué disfrutó u odió el usuario (reacciones a chistes, correcciones, tono).
 3. Fusionar los nuevos hallazgos en el perfil existente siguiendo la estructura de `references/profile.md`.
-4. Ejecutar `mem_save` con `topic_key: "personality/tone"`.
+4. Ejecutar `mem_save` con `topic_key: "personality/tone"`, `scope: "personal"`.
 
 ## Contrato de Salida
 
 Retornar:
-- `mem_save` con `topic_key: "personality/tone"` — el perfil consolidado.
+- `mem_save` con `topic_key: "personality/tone"`, `scope: "personal"` — el perfil consolidado (accesible desde cualquier proyecto).
 - Mensaje de confirmación cuando se procesen comandos dinámicos.
 - Campo `skill_resolution`: `paths-injected` si SKILL.md fue cargado, `fallback-registry` o `none` en caso contrario.
 

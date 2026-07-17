@@ -68,11 +68,12 @@ El addon opera en tres fases que forman un ciclo continuo a través de las sesio
 |---------|---------|
 | Backend | Engram (`mem_save` / `mem_search`) |
 | Topic key | `personality/tone` |
+| Scope | `personal` — el perfil viaja con el usuario, no por proyecto |
 | Formato | Markdown estructurado (ver `skill/references/profile.md`) |
 | Política | Merge incremental, nunca overwrite ciego |
 
 ## Consideraciones
 
-- **Privacidad:** el perfil se almacena localmente en el Engram del proyecto. No se envía a ningún servidor externo.
+- **Privacidad:** el perfil se almacena localmente en el Engram con `scope: personal`. No se envía a ningún servidor externo. Es accesible desde cualquier proyecto.
 - **Portabilidad:** el skill puede compartirse; cada usuario trae su propio perfil.
 - **Extensibilidad:** nuevas secciones pueden agregarse al perfil sin romper el ciclo existente.

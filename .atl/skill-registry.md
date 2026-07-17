@@ -19,7 +19,7 @@ Last updated: 2026-07-17
 
 | Skill | Trigger / description | Scope | Path |
 | --- | --- | --- | --- |
-| `add-yithian-mind` | Trigger: personality, tone, profile, yithian mind, adapt, personalidad, tono, perfil. Adaptive personality module that calibrates agent tone based on user's historical profile. | user | `/home/antonio/.config/opencode/skills/add-yithian-mind/SKILL.md` |
+| `add-yithian-mind` | Trigger: personalidad, tono, perfil, mente yithian, adaptación. Módulo de asimilación de personalidad que calibra el tono del agente según el perfil histórico del usuario. | user | `/home/antonio/.config/opencode/skills/add-yithian-mind/SKILL.md` |
 | `branch-pr` | Create Gentle AI pull requests with issue-first checks. Trigger: creating, opening, or preparing PRs for review. | user | `/home/antonio/.config/opencode/skills/branch-pr/SKILL.md` |
 | `chained-pr` | Trigger: PRs over 400 lines, stacked PRs, review slices. Split oversized changes into chained PRs that protect review focus. | user | `/home/antonio/.config/opencode/skills/chained-pr/SKILL.md` |
 | `cognitive-doc-design` | Design docs that reduce cognitive load. Trigger: writing guides, READMEs, RFCs, onboarding, architecture, or review-facing docs. | user | `/home/antonio/.config/opencode/skills/cognitive-doc-design/SKILL.md` |
